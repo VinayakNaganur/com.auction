@@ -43,6 +43,8 @@ public class AdminService {
         
         return convertToAdminResponse(userInformation);
     }
+
+
     
     public AdminUserInfoResponse updateUserStatus(Long id, StatusUpdateRequest request) {
         UserInformation userInformation = userInformationRepository.findById(id)

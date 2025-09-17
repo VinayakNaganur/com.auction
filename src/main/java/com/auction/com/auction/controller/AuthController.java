@@ -13,9 +13,13 @@ import com.auction.com.auction.dto.JwtResponse;
 import com.auction.com.auction.dto.LoginResponse;
 import com.auction.com.auction.dto.SigninRequest;
 import com.auction.com.auction.dto.SignupRequest;
+import com.auction.com.auction.service.AdminService;
 import com.auction.com.auction.service.AuthService;
 
 import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import com.auction.com.auction.dto.AdminUserInfoResponse;
 
 
 @RestController
@@ -24,6 +28,9 @@ public class AuthController {
     
     @Autowired
     private AuthService authService;
+
+    @Autowired
+    private AdminService adminService;
     
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@Valid @RequestBody SignupRequest signupRequest) {
@@ -35,6 +42,7 @@ public class AuthController {
                     .body(new ApiResponse(false, e.getMessage()));
         }
     }
+
     
     @PostMapping("/signin")
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody SigninRequest signinRequest) {
@@ -55,6 +63,17 @@ public class AuthController {
         } catch (Exception e) {
             return ResponseEntity.badRequest()
                     .body(new ApiResponse(false, "Error: Invalid credentials!"));
+        }
+    }
+
+    @GetMapping("/users")
+    public ResponseEntity<?> getAllUsers() {
+        try {
+            List<AdminUserInfoResponse> users = adminService.getAllUserInformation();
+            return ResponseEntity.ok(users);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest()
+                    .body(new ApiResponse(false, e.getMessage()));
         }
     }
 }
